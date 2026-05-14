@@ -1,0 +1,25 @@
+# Shared setup subflow — launches app, ensures a model is loaded, lands on Chat.
+# Used by every prompt-NN.yaml via `runFlow: _setup.yaml`.
+#
+# NOTE: we deliberately do NOT `clearState`. clearState wipes:
+#   1. The Expo dev-build's loaded JS bundle (forcing a re-tap into localhost:8081)
+#   2. The loaded-model preference, so the Chat tab shows "No model loaded"
+#      with a "Go to Models →" CTA instead of the chat-input testID.
+# Across the eval harness we use `assistant-bubble-latest` which is always the
+# most recent generation, so accumulated chat history between runs is harmless.
+appId: com.helenkwok.offlineaid
+---
+- launchApp
+- tapOn:
+    text: "Continue"
+    optional: true
+- tapOn:
+    text: "Chat"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "chat-input"
+    timeout: 60000
+# Run AFTER landing on Chat so the skip-condition can read the empty-state
+# text. If a model is already loaded the subflow short-circuits.
+- runFlow: _load-model.yaml

@@ -1,0 +1,47 @@
+# One-shot model-load subflow.
+# Idempotent: short-circuits if gemma-4-E2B is already the active model.
+# The model-id used here matches AUDIO_SCRIBE_LITERT_MODEL_ID in
+# repositories/offlineaid/src/models/runtime.ts (the canonical main app model).
+appId: com.helenkwok.offlineaid
+name: _load-model
+---
+# Skip-condition: ChatEmptyState's "No model loaded" card text is only
+# rendered when modelLoaded is false. If we don't see that text, a model
+# is already loaded — short-circuit. (We can't use the model-loaded-{id}
+# testID directly because that lives on the Models formSheet, not the
+# Chat surface that _setup.yaml lands on.)
+- runFlow:
+    when:
+      visible:
+        text: "No model loaded"
+    commands:
+      # Navigate Chat → Settings (NativeTabs sibling)
+      - tapOn:
+          text: "Settings"
+      # Open the Models formSheet (Settings → Models entry)
+      - tapOn:
+          text: "Models"
+      # Wait for ModelsScreen to mount
+      - extendedWaitUntil:
+          visible:
+            id: "models-screen"
+          timeout: 10000
+      # The Models formSheet opens at the 50% detent — the gemma-4-E2B row
+      # sits below the fold. Scroll inside the sheet until the row is visible.
+      - scrollUntilVisible:
+          element:
+            id: "model-row-litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm"
+          direction: DOWN
+          timeout: 20000
+      # Tap Load on the gemma-4-E2B row. The model row testID embeds the
+      # canonical model-id slug used by useModelStore.
+      - tapOn:
+          id: "model-load-litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm"
+      # Wait for the loaded badge to appear (load can take 30-60s on first load).
+      - extendedWaitUntil:
+          visible:
+            id: "model-loaded-litert-community/gemma-4-E2B-it-litert-lm/gemma-4-E2B-it.litertlm"
+          timeout: 90000
+      # Back to Chat tab
+      - tapOn:
+          text: "Chat"

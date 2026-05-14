@@ -1,0 +1,25 @@
+# Eval — prompt 06 (EN). ATO iTunes-card scam.
+appId: com.helenkwok.offlineaid
+name: prompt-06
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "Someone claiming to be from the ATO called me asking for an iTunes gift card. What do I do?"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-06.png

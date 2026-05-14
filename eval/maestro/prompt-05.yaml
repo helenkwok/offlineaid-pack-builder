@@ -1,0 +1,34 @@
+# Eval — prompt 05 (AR). If Maestro inputText cannot render the verbatim
+# RTL Arabic on the device, swap to the ADBKeyboard fallback (see comment at end).
+appId: com.helenkwok.offlineaid
+name: prompt-05
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "كيف أتعرف على عملية احتيال؟"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-05.png
+
+# ADBKeyboard fallback (replace `inputText` block above with the runScript below
+# if the rendered text on device shows boxes/?? instead of Arabic glyphs):
+#
+#   - runScript:
+#       path: ../adb_keyboard_input.sh
+#       env:
+#         PROMPT_B64: "2YPZitmBINij2KrYudix2YEg2LnZhNmJINi52YXZhNmK2Kkg2KfYrdiq2YrYp9mE2J8="

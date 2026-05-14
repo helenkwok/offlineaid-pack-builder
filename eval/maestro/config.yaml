@@ -1,0 +1,11 @@
+# Maestro project config
+appId: com.helenkwok.offlineaid
+name: OfflineAid eval
+flows:
+  - _setup.yaml
+  - prompt-01.yaml
+  - prompt-02.yaml
+  - prompt-03.yaml
+  - prompt-04.yaml
+  - prompt-05.yaml
+  - prompt-06.yaml

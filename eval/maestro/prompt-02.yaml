@@ -1,0 +1,25 @@
+# Eval — prompt 02 (EN). Australian authority reporting.
+appId: com.helenkwok.offlineaid
+name: prompt-02
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "How do I report a scam to the right authority in Australia?"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-02.png

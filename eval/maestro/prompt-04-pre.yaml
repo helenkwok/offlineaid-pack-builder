@@ -1,0 +1,11 @@
+# Eval — prompt 04 (ZH) PRE-input flow.
+# Runs _setup, taps chat-input to focus it, then exits. test_device_e2e.py
+# broadcasts the ZH UTF-8 string via ADBKeyboard (`adb shell am broadcast
+# -a ADB_INPUT_B64 --es msg <base64>`) before invoking prompt-04-post.yaml.
+# Maestro's inputText cannot render non-ASCII (issue mobile-dev-inc/maestro#146).
+appId: com.helenkwok.offlineaid
+name: prompt-04-pre
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"

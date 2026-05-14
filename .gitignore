@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+out/
+.pytest_cache/
+*.db
+.DS_Store
+venv/
+.venv/
+.env
+*.log
+eval/.maestro-out/
+eval/.device.xml
+eval/.mac.xml
+eval/.retrieval.xml

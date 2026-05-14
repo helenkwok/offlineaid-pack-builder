@@ -1,0 +1,25 @@
+# Eval — prompt 03 (EN). Prize-email scam check.
+appId: com.helenkwok.offlineaid
+name: prompt-03
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "I received an email saying I won a prize. Is this a scam?"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-03.png

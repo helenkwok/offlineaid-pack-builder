@@ -1,0 +1,24 @@
+# Eval — prompt 04 (ZH) POST-input flow.
+# Assumes the ZH text has just been broadcast into the focused chat-input via
+# ADBKeyboard. Continues with send + waits + copy + screenshot.
+# Does NOT call launchApp (would kill the focused-input state).
+appId: com.helenkwok.offlineaid
+name: prompt-04-post
+---
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 180000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-04.png

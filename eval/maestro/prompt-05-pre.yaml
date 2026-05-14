@@ -1,0 +1,7 @@
+# Eval — prompt 05 (AR) PRE-input flow. See prompt-04-pre.yaml.
+appId: com.helenkwok.offlineaid
+name: prompt-05-pre
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"

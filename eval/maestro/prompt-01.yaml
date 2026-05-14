@@ -1,0 +1,25 @@
+# Eval — prompt 01 (EN). Drives Chat send + capture source0 + assistant bubble.
+appId: com.helenkwok.offlineaid
+name: prompt-01
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "What should I do if I have given my banking information to a scammer?"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-01.png

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "offlineaid-pack-builder"
+version = "0.1.0"
+description = "Offline knowledge pack builder skill — SQLite FTS5 + optional corpus-derived vectors. Source-agnostic, zero external dependencies."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Helen Kwok" },
+]
+# Zero runtime dependencies — packager.py uses only Python stdlib
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+agent = [
+    "openai>=1.0",
+    "pydantic-ai",
+    "deepagents",
+    "langgraph",
+    "langchain",
+    "langchain-core",
+    "langchain-ollama",
+    "pydantic",
+]
+ocr = [
+    "marker-pdf",
+]
+scrape = [
+    "scrapy>=2.15.2",
+    "html2text>=2024.2.26",
+]
+upload = [
+    "kaggle>=2.1.0",
+]
+
+[project.scripts]
+packager = "packager:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+tmp_path_retention_policy = "none"
+
+[tool.hatch.build.targets.wheel]
+include = [
+    "/packager.py",
+]
+
+[dependency-groups]
+dev = [
+    "pyarrow>=24.0.0",
+]

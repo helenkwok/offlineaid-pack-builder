@@ -1,0 +1,30 @@
+{
+  "name": "offlineaid-pack-builder",
+  "version": "0.4.0",
+  "description": "Build offline SQLite knowledge packs from any source — MCP servers, REST APIs, web scraping, or local files. Portable FTS5 databases for on-device AI agents.",
+  "author": "Helen Kwok",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/helenkwok/offlineaid-pack-builder",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/helenkwok/offlineaid-pack-builder.git"
+  },
+  "skills": [
+    {
+      "name": "offline-pack-builder",
+      "path": "SKILL.md"
+    }
+  ],
+  "keywords": [
+    "offline",
+    "sqlite",
+    "fts5",
+    "knowledge-pack",
+    "on-device",
+    "rag",
+    "gemma",
+    "claude",
+    "mcp",
+    "agent-skill"
+  ]
+}

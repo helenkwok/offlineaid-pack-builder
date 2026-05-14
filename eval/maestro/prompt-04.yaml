@@ -1,0 +1,34 @@
+# Eval — prompt 04 (ZH). If Maestro inputText cannot render the verbatim
+# CJK string on the device, swap to the ADBKeyboard fallback (see comment at end).
+appId: com.helenkwok.offlineaid
+name: prompt-04
+---
+- runFlow: _setup.yaml
+- tapOn:
+    id: "chat-input"
+- inputText: "请告诉我如何避免网络诈骗"
+- tapOn:
+    id: "chat-send"
+- extendedWaitUntil:
+    visible:
+      id: "chat-stop"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: "chat-stop"
+    timeout: 120000
+- copyTextFrom:
+    id: "source-row-0"
+- evalScript: ${output.source0 = maestro.copiedText}
+- copyTextFrom:
+    id: "assistant-bubble-latest"
+- evalScript: ${output.responseText = maestro.copiedText}
+- takeScreenshot: screenshots/prompt-04.png
+
+# ADBKeyboard fallback (replace `inputText` block above with the runScript below
+# if the rendered text on device shows boxes/?? instead of CJK):
+#
+#   - runScript:
+#       path: ../adb_keyboard_input.sh
+#       env:
+#         PROMPT_B64: "6K+35ZGK6K+J5oiR5aaC5L2V6YG/5YWN572R57uc6K+I6aqX"
